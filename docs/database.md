@@ -3,24 +3,21 @@ Le but de cette base de données est de stocker les sources et les articles publ
 
 Par la suite, on aimerai que plusieurs utilisateurs puisse se connecter à ce service de veille techno, il faut donc une table pour stocker les utilisateurs et une autre pour stocker les favoris (`is_fav`)et si un article à été lu ou non (`is_read`).
 
-## MCD
-![sc_mcd](./screenshots/mcd01.png)<br>
-*Screeshot 01 : MCD_01 bdd, Looping*
+## Conception / Modélisation
 
-## MLD
+**MCD**
+
+![MCD](./screenshots/mcd03.png)
+
+**MLD**
+
 ```txt
-SOURCES = (id_source (PK), source_name, freq, url_source);
-CATEGORIES = (id_category (PK), label);
-TAGS = (id_tag (PK), label);
-TOPICS = (id_topic (PK), title, description, created_at);
-USERS = (id_user (PK), username);
-ARTICLES = (id_article (PK), title, fetched_at, description, content, published_date, url, id_topic (FK)*, id_source (FK));
-classed = (PK (id_category (FK), id_article (FK)));
-associated = (PK (id_article (FK), id_tag (FK)));
-interaction = (PK (id_article (FK), id_user (FK)), is_read, is_fav);
-
-*nullable
+SOURCES = (id_source INT, source_name VARCHAR(50), freq INT, web_url TEXT, rss_url TEXT);
+CATEGORIES = (id_category INT, label VARCHAR(40));
+ARTICLES = (id_article INT, guid_article TEXT, title TEXT, fetched_at DATETIME, descript TEXT, content TEXT, published_date DATETIME, url_article TEXT, #id_source);
+TAGS = (id_tag INT, label VARCHAR(40));
+USERS = (id_user INT, username VARCHAR(20));
+classed = (#id_category, #id_article);
+associated = (#id_article, #id_tag);
+interaction = (#id_article, #id_user, is_read LOGICAL, is_fav LOGICAL);`
 ```
-
-> **Remarque** : <br>
-> On note ici que `id_topic` peu être **null**, car comme dit plus haut, un article peut ne pas faire parti d'un sujet spécifique.
